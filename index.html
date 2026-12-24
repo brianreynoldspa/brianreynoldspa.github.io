@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5q9kx258R5wxPS1KMIhVeVZYUMSVH6EKHaqJeTk+gbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brian Reynolds, analítica y bots</title>
 <meta name="claude:search" content="Página de servicios profesionales de Brian Reynolds, en español e inglés: tableros, riesgo bancario, bots de WhatsApp, Messenger, Instagram y Telegram, programas, páginas web y modelos 3D. Al bajar, unos cubos en 3D se transforman en cada servicio; luego se prueban un bot de citas, un menú, un editor de afiches, un reporte y programas de caja, renta, inventario y registro. Portafolio o landing en turquesa con blanco y coral.">
@@ -18,7 +20,6 @@ p{margin:0;max-width:60ch}a{color:inherit}img{max-width:100%;display:block}
 button,.btn{font:600 16px/1.3 Inter,sans-serif;min-height:46px;border:0;border-radius:23px;padding:12px 22px;cursor:pointer;color:inherit;background:none}
 .btn{display:inline-block;background:var(--hot);color:#2a0c04;text-decoration:none}
 :focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
@@ -325,7 +326,7 @@ details{border-top:1px solid var(--line)}summary{font:600 20px/1.3 Lexend,sans-s
 <div class="act"><button class="btn" data-c="mail" data-en="Copy email">Copiar correo</button><a class="bor" id="gma" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yeycobrianreynolds@gmail.com" data-en="Open in Gmail">Abrir en Gmail</a></div></div><div id="tel"></div></div>
 <p data-en="Brian Reynolds. Panama. I work in Spanish and English.">Brian Reynolds. Panamá. Trabajo en español y en inglés.</p></div></section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="three.min.js"></script>
 <script src="escena.js"></script>
 <script>{
 const $=i=>document.getElementById(i),all=[...document.querySelectorAll('[data-en]')];
@@ -491,7 +492,7 @@ tb:[['Resumen diario','Daily summary'],[['Día','Day'],['Ventas','Sales'],['Pago
 [['Cliente nuevo','New customer'],[['3:15','Alguien escribe','Someone writes','Pregunta un precio por WhatsApp.','They ask for a price on WhatsApp.'],['3:15','El bot responde','The bot answers','Da el precio y ofrece una cita.','It gives the price and offers an appointment.'],['3:17','Agenda','It books','La cita entra al calendario.','The appointment goes into the calendar.'],['3:17','Crea la ficha','It creates the record','Nombre, servicio y teléfono quedan registrados.','Name, service and phone are saved.']],['Listo: el cliente quedó atendido en dos minutos.','Done: the customer was served in two minutes.'],
 {k:['chat','resp','db','out'],ch:[['Hola, ¿cuánto cuesta el examen de la vista?','Hi, how much is an eye exam?'],['El examen cuesta $25. ¿Te agendo una cita?','The exam is $25. Shall I book you a visit?']],
 tb:[['Citas','Appointments'],[['Cliente','Customer'],['Servicio','Service'],['Día','Day'],['Hora','Time']],[['Luis Batista',['Control','Follow-up'],['miércoles','Wednesday'],'3:00 p. m.'],['Yaneth Pérez',['Lentes de contacto','Contact lenses'],['jueves','Thursday'],'11:30 a. m.']],['Ana Morales',['Examen de la vista','Eye exam'],['jueves','Thursday'],'9:00 a. m.']],av:['Ficha nueva: Ana Morales, examen de la vista, jueves 9:00 a. m. Teléfono guardado.','New record: Ana Morales, eye exam, Thursday 9:00 a.m. Phone saved.']}]];
-const AN=[['WhatsApp','WhatsApp'],['Telegram','Telegram'],['Correo','Email'],['Teléfono','Phone alert']],calma=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const AN=[['WhatsApp','WhatsApp'],['Telegram','Telegram'],['Correo','Email'],['Teléfono','Phone alert']],calma=false;
 let au=0,pa=4,vs=3,ci=0,vk='',FU={f:0,n:0,v:0};
 const kv=(c,x='')=>`<dl class="kv ${x}">${c.map((y,i)=>`<div><dt>${T(y[0])}</dt><dd style="--i:${i}">${T(y[1])}</dd></div>`).join('')}</dl>`;
 const CP=[['Nueva factura por pagar.','New invoice to pay.'],['Entró al registro. Falta revisarla.','It is in the log and needs review.'],['Pedido listo para preparar.','Order ready to prepare.'],['Pago aplicado a la factura 0388.','Payment applied to invoice 0388.'],['Buenos días. Así cerró ayer.','Good morning. This is how yesterday closed.'],['Cliente nuevo con cita agendada.','New customer with an appointment.']];
@@ -524,7 +525,7 @@ $('run').onclick=()=>{clearTimeout(ci);pa=0;vk='';const s=()=>{vs=Math.min(pa,3)
 
 const tele=()=>{$('flot').href=wa(hola());$('gma').href=gm();$('tel').innerHTML=TEL?`<b>${'WhatsApp'}</b><div class="act" style="margin-top:14px"><a class="btn" target="_blank" rel="noopener" href="${wa(hola())}">${L('Escríbeme por WhatsApp','Message me on WhatsApp')}</a></div>`:''};
 $('contacto').addEventListener('click',async e=>{const b=e.target.closest('[data-c]');if(!b)return;const o=$(b.dataset.c),t=b.textContent;try{await navigator.clipboard.writeText(o.textContent);b.textContent=L('Copiado','Copied')}catch{getSelection().selectAllChildren(o);b.textContent=L('Seleccionado, cópialo','Selected, copy it')}setTimeout(()=>b.textContent=t,2500)});
-document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:false?'auto':'smooth'})}});
 // empresas
 const EM=[['Retail y consumo masivo','Retail and consumer goods','tablero',['Ventas y presupuesto','Sales against budget','Lo vendido por tienda, categoría y hora, contra la meta y el año anterior.','Sales by store, category and hour, against the target and the year before.'],['Margen y rentabilidad','Margin and profitability','Qué productos y tiendas dejan más, y dónde se está perdiendo.','Which products and stores earn more, and where money is being lost.'],['Inventario y compras','Inventory and purchasing','Para cuántos días alcanza, qué se agotó y qué está de más.','How many days it lasts, what ran out and what is overstocked.'],['Promociones y canjes','Promotions and redemptions','Cómo avanza cada campaña y si vendió más que sin ella.','How each campaign is going and whether it sold more than without it.'],['Asistente dentro del tablero','Assistant inside the dashboard','Un bot que explica cada cifra y responde dudas del equipo.','A bot that explains each figure and answers the team\'s questions.'],['Resumen automático','Automatic summary','Cada responsable recibe lo suyo por correo o chat, a la hora que elija.','Each manager gets their part by email or chat, at the time they choose.']],
 ['Restaurante o café','Restaurant or café','taza',['Menú digital','Digital menu','Con código QR, fotos editadas y platos en 3D.','With a QR code, edited photos and dishes in 3D.'],['Reservas por WhatsApp','WhatsApp bookings','El bot toma la mesa, la hora y las alergias.','The bot takes the table, the time and allergies.'],['Caja y costos','Cash and costs','Cierre diario y cuánto deja cada plato.','Daily close and how much each dish earns.']],
@@ -563,7 +564,7 @@ const ve=()=>{document.body.classList.toggle('fuera',scrollY<innerHeight*.45);$(
 const menu=v=>{$('mn').classList.toggle('ab',v);$('mb').setAttribute('aria-expanded',v)};$('mb').onclick=()=>menu(!$('mn').classList.contains('ab'));
 document.addEventListener('click',e=>{if(!e.target.closest('#mb'))menu(false)});document.addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
 // escena ligada al scroll: mueve las figuras, el fondo y el texto. Sin WebGL cambia la foto.
-{const h=$('historia'),sg=h.querySelector('.stage'),im=sg.querySelector('img'),st=[...h.querySelectorAll('.step')],FG=['tablero','riesgo','cartera','patron','bot','telefono','calc','lapiz','taza'],calma=matchMedia('(prefers-reduced-motion:reduce)').matches,mq=matchMedia('(max-width:760px),(max-width:1023px) and (orientation:portrait)'),tel=()=>mq.matches,
+{const h=$('historia'),sg=h.querySelector('.stage'),im=sg.querySelector('img'),st=[...h.querySelectorAll('.step')],FG=['tablero','riesgo','cartera','patron','bot','telefono','calc','lapiz','taza'],calma=false,mq=matchMedia('(max-width:760px),(max-width:1023px) and (orientation:portrait)'),tel=()=>mq.matches,
 lim=k=>Math.min(1,Math.max(0,k)),sm=k=>(k=lim(k))*k*(3-2*k),mix=(a,c,k)=>'rgb('+a.map((x,i)=>Math.round(x+(c[i]-x)*k))+')';
 let b=null,ka=-1,kn=-1;try{b=Bloques($('c'),FG);h.classList.add('on')}catch(e){console.warn('Sin 3D',e)}
 $('guia').innerHTML=st.map(()=>'<button><i></i></button>').join('');const gs=[...$('guia').children];

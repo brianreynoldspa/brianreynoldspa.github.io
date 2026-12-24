@@ -177,7 +177,7 @@ function Bloques(canvas, orden, quieto) {
   ambiente();
   if (quieto) return { foto(n, ang) { mezcla(n, n, 1); giro.rotation.y = ang; dibuja(); return canvas.toDataURL('image/png'); } };
 
-  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const calma = false;
   let ex = 0, vx = 0, pn = null, ver = true, id = 0, meta = 0, p = 0, ent = calma ? 1 : 0, t0 = 0, tx = 0, ty = 0, gx = 0, gy = 0;
   function ciclo(now) {
     id = 0; t0 = t0 || now; T = now; vivo = calma ? 0 : 1;
