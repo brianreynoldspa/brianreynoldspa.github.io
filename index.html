@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-5q9kx258R5wxPS1KMIhVeVZYUMSVH6EKHaqJeTk+gbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'sha256-5q9kx258R5wxPS1KMIhVeVZYUMSVH6EKHaqJeTk+gbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://cloudflareinsights.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brian Reynolds, analítica y bots</title>
@@ -587,4 +587,5 @@ try{if(!calma&&'IntersectionObserver'in window){const io=new IntersectionObserve
 document.querySelectorAll('.band h2,.band .lead,.via,.duo,.est>*,.hoja,.flujo,.app,.apc,.sim>*,.neg>*,.serv,.grupos,.con>div').forEach(e=>{const r=e.getBoundingClientRect();if(r.top>innerHeight*.9){e.classList.add('rv');io.observe(e)}});
 document.documentElement.classList.add('rv-on')}}catch(e){document.documentElement.classList.remove('rv-on')}}
 }</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "468aad2f58e14e3a863aa7278a006e12"}'></script>
 </body></html>
